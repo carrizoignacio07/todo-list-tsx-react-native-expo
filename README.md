@@ -1,56 +1,108 @@
-# Welcome to your Expo app 👋
+# Todo List - React Native + Expo
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Aplicación móvil de lista de tareas desarrollada con **React Native**, **Expo** y **TypeScript**. Permite crear, completar y eliminar tareas desde una interfaz simple y clara.
 
-## Get started
+## Funcionalidades
 
-1. Install dependencies
+- **Agregar tareas** desde un campo de texto.
+- **Marcar tareas como completadas** o volver a dejarlas pendientes.
+- **Eliminar tareas** de la lista.
+- **Contador de progreso** con el total de tareas completadas.
+- **Estado vacío** cuando todavía no hay tareas cargadas.
+- **Interfaz móvil** con componentes nativos y estilos adaptados a pantallas táctiles.
+
+## Tecnologías utilizadas
+
+- [Expo](https://expo.dev/) ~58
+- [React Native](https://reactnative.dev/) 0.88
+- [React](https://react.dev/) 19
+- [TypeScript](https://www.typescriptlang.org/)
+- [Expo Router](https://docs.expo.dev/router/introduction/) para el enrutamiento basado en archivos
+- [React Native Safe Area Context](https://github.com/th3rdwave/react-native-safe-area-context)
+- [React Native Reanimated](https://docs.swmansion.com/react-native-reanimated/)
+- [React Native Gesture Handler](https://docs.swmansion.com/react-native-gesture-handler/)
+- [ESLint](https://eslint.org/) con configuración de Expo
+
+## Estructura del proyecto
+
+```text
+.
+├── assets/                  # Íconos, splash y recursos gráficos
+├── src/
+│   ├── app/                 # Rutas/pantallas (Expo Router)
+│   │   ├── _layout.tsx      # Layout principal con Stack
+│   │   └── ToDoList.tsx     # Pantalla principal de la lista de tareas
+│   ├── components/          # Componentes reutilizables
+│   │   └── TaskView.tsx     # Tarjeta individual de tarea
+│   └── types/               # Tipos TypeScript
+│       └── index.ts         # Tipos Task y STATUS
+├── app.json                 # Configuración de Expo
+├── package.json             # Dependencias y scripts
+└── tsconfig.json            # Configuración de TypeScript
+```
+
+## Requisitos previos
+
+- [Node.js](https://nodejs.org/) instalado
+- [npm](https://www.npmjs.com/) o un gestor compatible
+- [Expo Go](https://expo.dev/go) en tu dispositivo móvil, o un emulador/simulador configurado
+
+## Instalación y ejecución
+
+1. Clona el repositorio:
+
+   ```bash
+   git clone https://github.com/carrizoignacio07/todo-list-tsx-react-native-expo.git
+   cd todo-list-tsx-react-native-expo
+   ```
+
+2. Instala las dependencias:
 
    ```bash
    npm install
    ```
 
-2. Start the app
+3. Inicia el servidor de desarrollo:
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+4. Abre la app en:
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+   - [Expo Go](https://expo.dev/go)
+   - [Emulador de Android](https://docs.expo.dev/workflow/android-studio-emulator/)
+   - [Simulador de iOS](https://docs.expo.dev/workflow/ios-simulator/)
+   - [Development build](https://docs.expo.dev/develop/development-builds/introduction/)
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Scripts disponibles
 
 ```bash
-npm run reset-project
+npm run start      # Inicia Expo
+npm run android    # Inicia Expo con Android
+npm run ios        # Inicia Expo con iOS
+npm run web        # Inicia Expo en web
+npm run lint       # Ejecuta ESLint
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Modelo de datos
 
-### Other setup steps
+Las tareas se manejan con el siguiente tipo:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```ts
+export type STATUS = "pending" | "completed";
 
-## Learn more
+export type Task = {
+  id?: number;
+  task: string;
+  status: STATUS;
+};
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## Estado actual
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+La aplicación gestiona las tareas en memoria durante la sesión actual. Al recargar o cerrar la app, la lista se reinicia. Esto la hace una base simple para extender con persistencia local, sincronización o backend.
 
-## Join the community
+## Licencia
 
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Este proyecto está bajo la licencia [MIT](./LICENSE).
