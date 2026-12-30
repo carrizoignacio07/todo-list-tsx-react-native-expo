@@ -1,93 +1,76 @@
-# Todo List - React Native + Expo
+# Todo List — React Native and Expo
 
-Aplicación móvil de lista de tareas desarrollada con **React Native**, **Expo** y **TypeScript**. Permite crear, completar y eliminar tareas desde una interfaz simple y clara.
+A mobile to-do list application built with **React Native**, **Expo**, and **TypeScript**. It lets users create, complete, and delete tasks through a simple interface.
 
-## Funcionalidades
+## Features
 
-- **Agregar tareas** desde un campo de texto.
-- **Marcar tareas como completadas** o volver a dejarlas pendientes.
-- **Eliminar tareas** de la lista.
-- **Contador de progreso** con el total de tareas completadas.
-- **Estado vacío** cuando todavía no hay tareas cargadas.
-- **Interfaz móvil** con componentes nativos y estilos adaptados a pantallas táctiles.
+- Add tasks using a text input.
+- Mark tasks as completed or pending.
+- Delete tasks.
+- View a progress counter showing completed tasks.
+- Display an empty state when there are no tasks.
+- Mobile-first interface using native components and touch-friendly styles.
 
-## Tecnologías utilizadas
+## Technologies
 
 - [Expo](https://expo.dev/) ~58
 - [React Native](https://reactnative.dev/) 0.88
 - [React](https://react.dev/) 19
 - [TypeScript](https://www.typescriptlang.org/)
-- [Expo Router](https://docs.expo.dev/router/introduction/) para el enrutamiento basado en archivos
-- [React Native Safe Area Context](https://github.com/th3rdwave/react-native-safe-area-context)
-- [React Native Reanimated](https://docs.swmansion.com/react-native-reanimated/)
-- [React Native Gesture Handler](https://docs.swmansion.com/react-native-gesture-handler/)
-- [ESLint](https://eslint.org/) con configuración de Expo
+- [Expo Router](https://docs.expo.dev/router/introduction/)
+- React Native Safe Area Context
+- React Native Reanimated
+- React Native Gesture Handler
+- ESLint with the Expo configuration
 
-## Estructura del proyecto
+## Project structure
 
 ```text
 .
-├── assets/                  # Íconos, splash y recursos gráficos
+├── assets/
 ├── src/
-│   ├── app/                 # Rutas/pantallas (Expo Router)
-│   │   ├── _layout.tsx      # Layout principal con Stack
-│   │   └── ToDoList.tsx     # Pantalla principal de la lista de tareas
-│   ├── components/          # Componentes reutilizables
-│   │   └── TaskView.tsx     # Tarjeta individual de tarea
-│   └── types/               # Tipos TypeScript
-│       └── index.ts         # Tipos Task y STATUS
-├── app.json                 # Configuración de Expo
-├── package.json             # Dependencias y scripts
-└── tsconfig.json            # Configuración de TypeScript
+│   ├── app/
+│   │   ├── _layout.tsx
+│   │   └── ToDoList.tsx
+│   ├── components/
+│   │   └── TaskView.tsx
+│   └── types/
+│       └── index.ts
+├── app.json
+├── package.json
+└── tsconfig.json
 ```
 
-## Requisitos previos
+## Requirements
 
-- [Node.js](https://nodejs.org/) instalado
-- [npm](https://www.npmjs.com/) o un gestor compatible
-- [Expo Go](https://expo.dev/go) en tu dispositivo móvil, o un emulador/simulador configurado
+- Node.js
+- npm or a compatible package manager
+- Expo Go on a mobile device, or a configured Android/iOS emulator
 
-## Instalación y ejecución
-
-1. Clona el repositorio:
-
-   ```bash
-   git clone https://github.com/carrizoignacio07/todo-list-tsx-react-native-expo.git
-   cd todo-list-tsx-react-native-expo
-   ```
-
-2. Instala las dependencias:
-
-   ```bash
-   npm install
-   ```
-
-3. Inicia el servidor de desarrollo:
-
-   ```bash
-   npx expo start
-   ```
-
-4. Abre la app en:
-
-   - [Expo Go](https://expo.dev/go)
-   - [Emulador de Android](https://docs.expo.dev/workflow/android-studio-emulator/)
-   - [Simulador de iOS](https://docs.expo.dev/workflow/ios-simulator/)
-   - [Development build](https://docs.expo.dev/develop/development-builds/introduction/)
-
-## Scripts disponibles
+## Installation and development
 
 ```bash
-npm run start      # Inicia Expo
-npm run android    # Inicia Expo con Android
-npm run ios        # Inicia Expo con iOS
-npm run web        # Inicia Expo en web
-npm run lint       # Ejecuta ESLint
+git clone https://github.com/carrizoignacio07/todo-list-tsx-react-native-expo.git
+cd todo-list-tsx-react-native-expo
+npm install
+npx expo start
 ```
 
-## Modelo de datos
+Open the app with [Expo Go](https://expo.dev/go), an Android emulator, an iOS simulator, or a development build.
 
-Las tareas se manejan con el siguiente tipo:
+## Available scripts
+
+```bash
+npm run start
+npm run android
+npm run ios
+npm run web
+npm run lint
+```
+
+## Data model
+
+Tasks use the following TypeScript types:
 
 ```ts
 export type STATUS = "pending" | "completed";
@@ -99,10 +82,10 @@ export type Task = {
 };
 ```
 
-## Estado actual
+## Current status
 
-La aplicación gestiona las tareas en memoria durante la sesión actual. Al recargar o cerrar la app, la lista se reinicia. Esto la hace una base simple para extender con persistencia local, sincronización o backend.
+Tasks are stored in memory during the current session. The list resets when the app is reloaded or closed; persistent local storage or backend synchronization could be added in the future.
 
-## Licencia
+## License
 
-Este proyecto está bajo la licencia [MIT](./LICENSE).
+This project is licensed under the [MIT License](./LICENSE).
